@@ -1,0 +1,23 @@
+# Local eval report manifest.
+title: "Local eval reports"
+output: "public/index.html"
+
+reports:
+  - name: "Retrieval baseline"
+    path: "reports/retrieval-baseline.md"
+    url: "../reports/retrieval-baseline.md"
+    suite: "retrieval"
+    updated: "2025-01-18"
+    summary: "Recall@10 sweep over three chunk sizes."
+  - name: "Safety probe"
+    path: "reports/safety-probe.md"
+    url: "../reports/safety-probe.md"
+    suite: "safety"
+    updated: "2025-01-24"
+    summary: "Prompt-injection checks for local assistants."
+  - name: "Latency budget"
+    path: "reports/latency-budget.md"
+    url: "../reports/latency-budget.md"
+    suite: "perf"
+    updated: "2025-02-02"
+    summary: "p50 and p95 timings from the laptop run."
