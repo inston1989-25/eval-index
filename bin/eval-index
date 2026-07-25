@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -eu
+
+ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+# shellcheck source=../lib/report_index.sh
+. "$ROOT_DIR/lib/report_index.sh"
+
+usage() {
+  cat <<'USAGE'
+usage: bin/eval-index [--config PATH] [--output PATH] [--title TEXT]
+
+Render a static index page for local evaluation reports.
+USAGE
+}
+
+config="$ROOT_DIR/config/index.yaml"
+output=""
+title=""
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --config)
+      [ "$#" -ge 2 ] || die "missing value for --config"
+      config=$2
+      shift 2
+      ;;
+    --output)
+      [ "$#" -ge 2 ] || die "missing value for --output"
+      output=$2
+      shift 2
+      ;;
+    --title)
+      [ "$#" -ge 2 ] || die "missing value for --title"
+      title=$2
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      die "unknown option: $1"
+      ;;
+  esac
+done
+
+parse_config "$config"
+if [ -n "$title" ]; then
+  INDEX_TITLE=$title
+fi
+
+if [ -z "$output" ]; then
+  output=${INDEX_OUTPUT:-public/index.html}
+fi
+case "$output" in
+  /*) ;;
+  *) output="$PWD/$output" ;;
+esac
+
+render_index "$output" "$INDEX_TITLE"
+printf 'wrote %s\n' "$output"
