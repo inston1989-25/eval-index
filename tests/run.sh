@@ -35,6 +35,9 @@ grep -q 'href="../reports/baseline.md"' "$TMP_DIR/out/index.html"
 grep -q 'href="reports/edge.md"' "$TMP_DIR/out/index.html"
 grep -q 'safety' "$TMP_DIR/out/index.html"
 
+"$ROOT_DIR/bin/eval-index" --config "$TMP_DIR/index.yaml" --output "$TMP_DIR/out/title.html" --title "Nightly evals" >/dev/null
+grep -q '<title>Nightly evals</title>' "$TMP_DIR/out/title.html"
+
 if "$ROOT_DIR/bin/eval-index" --config "$TMP_DIR/missing.yaml" >/dev/null 2>&1; then
   printf 'expected missing config failure\n' >&2
   exit 1
